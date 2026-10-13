@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IoT Security Monitor</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --border: #e2e4e9; --text: #1c2029; --muted: #656b78;
+    --accent: #2f6fed; --ok: #1f8a5f; --warn: #b8650a; --bad: #c53434; --learn: #7a5af5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  header h1 { margin: 0 0 4px; font-size: 21px; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .key span.badge { margin-right: 6px; }
+  main { padding: 24px 28px; display: grid; gap: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .n { font-size: 26px; font-weight: 700; }
+  .tile .l { font-size: 13px; color: var(--muted); }
+  .tile.good .n { color: var(--ok); } .tile.learn .n { color: var(--learn); } .tile.bad .n { color: var(--bad); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .panel h2 { margin: 0 0 2px; font-size: 16px; }
+  .panel .sub { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.wrap { white-space: normal; min-width: 240px; }
+  .scroll { max-height: 340px; overflow: auto; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.active, .badge.ok { background: #e5f5ee; color: var(--ok); }
+  .badge.learning { background: #f0ecfd; color: var(--learn); }
+  .badge.quarantined, .badge.bad { background: #fbeaea; color: var(--bad); }
+  .badge.warn { background: #fdf1e3; color: var(--warn); }
+  .badge.prov { background: #eef0f4; color: var(--muted); }
+  .badge.group { background: #e8effd; color: var(--accent); }
+  .badge.info { background: #eef0f4; color: var(--text); }
+  .tech { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+  .bar-row .label { width: 210px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #eef0f4; border-radius: 6px; height: 14px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); }
+  .bar-row .count { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid2 > * { min-width: 0; }
+  .grid2.wide-left { grid-template-columns: 3fr 2fr; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .group-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13px; }
+  .group-card .head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-weight: 600; flex-wrap: wrap; }
+  .group-card ul { margin: 6px 0 0; padding-left: 18px; }
+  .group-card li { margin: 2px 0; }
+  @media (max-width: 900px) { .grid2, .grid2.wide-left { grid-template-columns: 1fr; } }
+  footer { padding: 12px 28px 28px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>IoT Security Monitor</h1>
+  <p>Watches each smart device, learns what its normal behaviour looks like, then only allows that behaviour. Updates every 3 seconds.</p>
+  <div class="key">
+    <div><span class="badge learning">Learning</span>watching the device to learn what's normal</div>
+    <div><span class="badge active">Protected</span>only its normal behaviour is allowed</div>
+    <div><span class="badge quarantined">Blocked</span>cut off after suspicious activity</div>
+    <div><span class="badge prov">Temporary rules</span>borrowed from similar devices until it learns its own</div>
+  </div>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="panel">
+    <h2>Devices</h2>
+    <p class="sub">Every smart device on the network and its current state.</p>
+    <div class="scroll">
+      <table id="devices-table">
+        <thead><tr><th>Device</th><th>What it is</th><th>Status</th><th>Channels it uses</th><th>Rules</th><th>Group</th><th>Last message</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Device groups</h2>
+    <p class="sub">Devices that behave alike are grouped together automatically. Each group's normal pattern can be lent to a new device that hasn't learned its own yet.</p>
+    <div id="clusters" class="groups"><div class="muted">No groups yet — still learning.</div></div>
+  </div>
+
+  <div class="grid2 wide-left">
+    <div class="panel">
+      <h2>Activity log</h2>
+      <p class="sub">Newest first. Orange = worth a look, red = something was stopped.</p>
+      <div class="scroll">
+        <table id="events-table">
+          <thead><tr><th>Time</th><th>Device</th><th>What happened</th><th>Details</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Messages</h2>
+      <p class="sub">How many messages were let through or stopped.</p>
+      <div id="traffic-bars"></div>
+      <h2 style="margin-top:18px">What's been happening</h2>
+      <p class="sub">Count of each kind of event so far.</p>
+      <div id="event-bars"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent messages</h2>
+    <p class="sub">The latest messages devices sent or started listening for.</p>
+    <div class="scroll">
+      <table id="traffic-table">
+        <thead><tr><th>Time</th><th>Device</th><th>Action</th><th>Channel</th><th>Size</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>Small grey text under a label is the technical name used in the code, logs and testing guide · Backend API: /api/devices · /api/events · /api/traffic · /api/summary · /api/clusters</footer>
+
+<script>
+const DEVICE_TYPES = {
+  smart_plug: 'Smart plug', smart_camera: 'Security camera', temp_humidity_sensor: 'Temperature & humidity sensor',
+};
+const STATUS = {
+  learning: ['Learning', 'learning'], active: ['Protected', 'active'], quarantined: ['Blocked', 'quarantined'],
+};
+// technical event name -> [plain-English name, colour]
+const EVENTS = {
+  profile_generated:   ['Learned normal behaviour', 'ok'],
+  profile_updated:     ['Re-learned: behaviour updated', 'ok'],
+  policy_generated:    ['Security rules updated', 'info'],
+  clusters_updated:    ['Device groups updated', 'info'],
+  cluster_review:      ['Group needs checking', 'warn'],
+  learning_anomaly:    ['Not allowed during learning', 'warn'],
+  profile_deviation:   ['Unusual message (warning only)', 'warn'],
+  relearn_started:     ['Re-learning started', 'info'],
+  relearn_refused:     ['Re-learn refused: device is blocked', 'warn'],
+  relearn_discarded:   ['Re-learn cancelled: device was blocked', 'bad'],
+  relearn_inconclusive:['Re-learn found nothing new', 'info'],
+  provisional_policy:  ['Using temporary group rules', 'warn'],
+  acl_denied_publish:  ['Message blocked', 'bad'],
+  topic_scan_probe:    ['Snooping on other devices', 'bad'],
+  quarantined:         ['Device blocked', 'bad'],
+};
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtTs(ts) { if (!ts) return ''; try { return new Date(ts).toLocaleTimeString(); } catch (e) { return ts; } }
+function deviceType(t) { return DEVICE_TYPES[t] || t || ''; }
+function groupName(cid) { return cid ? 'Group ' + cid.replace(/^C/, '') : ''; }
+function channel(topic) { return topic ? topic.split('/').slice(-1)[0] : ''; }
+
+// Plain-English sentence for an event, built from the technical detail.
+function explain(e) {
+  const d = e.detail || '';
+  let m;
+  switch (e.event_type) {
+    case 'profile_deviation':
+      if ((m = d.match(/payload (\d+) B outside learned band (\d+)-(\d+) B/)))
+        return `Message size was ${m[1]} bytes; normally ${m[2]}–${m[3]}. Allowed, but flagged.`;
+      if ((m = d.match(/(\d+) messages in (\d+)s vs ~([\d.]+) expected/)))
+        return `Sent ${m[1]} messages in ${m[2]} seconds; normally about ${m[3]}. Allowed, but flagged.`;
+      if (d.includes('never observed')) return 'Used a channel it never used while learning. Allowed by a broad rule, but flagged.';
+      break;
+    case 'learning_anomaly':
+      return `Tried to use "${e.topic}" while learning. Not allowed, so it was not added to its rules.`;
+    case 'profile_generated':
+      if ((m = d.match(/^(\d+) topic\(s\) learned/)))
+        return `Learned ${m[1]} normal channel(s).` + (d.includes('replaces provisional') ? ' Replaces the temporary group rules.' : '')
+          + ((m = d.match(/(\d+) item\(s\) excluded/)) ? ` ${m[1]} thing(s) left out — see Rules column.` : '');
+      break;
+    case 'profile_updated':
+      if ((m = d.match(/v(\d+) -> v(\d+): \+(\d+) (\[.*?\]) \/ -(\d+) (\[.*?\])/))) {
+        const names = s => s.replace(/[\[\]']/g, '').split(',').map(x => channel(x.trim())).filter(Boolean).join(', ');
+        return `Rules v${m[1]} → v${m[2]}. Added: ${names(m[4]) || 'nothing'}. Removed: ${names(m[6]) || 'nothing'}.`;
+      }
+      break;
+    case 'relearn_started': return 'Watching this device again to learn any changes (about 3 minutes).';
+    case 'relearn_refused': return 'Blocked devices cannot be re-learned until they are released.';
+    case 'relearn_discarded': return 'The device was blocked while re-learning, so nothing was changed.';
+    case 'relearn_inconclusive': return 'The device sent nothing new, so its existing rules were kept.';
+    case 'provisional_policy':
+      if ((m = d.match(/cluster (C\d+) template/)))
+        return `Sent nothing to learn from, so it borrowed ${groupName(m[1])}'s normal pattern for now. It will be re-learned automatically.`;
+      return 'Sent nothing to learn from and no similar devices exist, so everything is blocked for now. It will be re-learned automatically.';
+    case 'clusters_updated':
+      if ((m = d.match(/: (.*)$/)))
+        return 'Groups now: ' + m[1].split(';').map(g => g.trim().replace(/^C(\d+)=/, 'Group $1: ').replace(/\+/g, ', ')).join(' · ');
+      break;
+    case 'cluster_review': return 'Devices of the same type behave differently (or different types behave the same). Worth checking.';
+    case 'policy_generated': return d.startsWith('initial') ? 'First set of rules created from what was learned.' : 'Rules refreshed after learning finished.';
+    case 'acl_denied_publish': return `Tried to send to "${e.topic}", which isn't one of its normal channels. Stopped.`;
+    case 'topic_scan_probe': return `Tried to listen to "${e.topic}", which belongs to something else.`;
+    case 'quarantined':
+      if ((m = d.match(/(\d+) distinct out-of-namespace topics probed/))) return `Snooped on ${m[1]} other channels in a few seconds. All its access has been removed.`;
+      if ((m = d.match(/(\d+) policy violations/))) return `Broke the rules ${m[1]} times in a short time. All its access has been removed.`;
+      return 'All its access has been removed.';
+  }
+  return d;
+}
+
+function bar(container, rows) {
+  const total = rows.reduce((a, r) => a + r[1], 0) || 1;
+  container.innerHTML = rows.map(([label, count, color, tech]) => `
+    <div class="bar-row">
+      <div class="label">${esc(label)}${tech ? `<span class="tech">${esc(tech)}</span>` : ''}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(count/total*100).toFixed(1)}%;${color ? 'background:' + color : ''}"></div></div>
+      <div class="count">${count}</div>
+    </div>`).join('') || '<div class="muted">Nothing yet.</div>';
+}
+
+const COLOR = { ok: '#1f8a5f', warn: '#d98a2b', bad: '#c53434', info: '#2f6fed' };
+
+async function refresh() {
+  const [summary, devices, events, traffic, clusters] = await Promise.all([
+    fetch('/api/summary').then(r => r.json()),
+    fetch('/api/devices').then(r => r.json()),
+    fetch('/api/events').then(r => r.json()),
+    fetch('/api/traffic').then(r => r.json()),
+    fetch('/api/clusters').then(r => r.json()),
+  ]);
+
+  const sc = summary.device_status_counts || {};
+  const tc = summary.traffic_counts || {};
+  document.getElementById('tiles').innerHTML = `
+    <div class="tile"><div class="n">${devices.length}</div><div class="l">Devices</div></div>
+    <div class="tile good"><div class="n">${sc.active || 0}</div><div class="l">Protected</div></div>
+    <div class="tile learn"><div class="n">${sc.learning || 0}</div><div class="l">Still learning</div></div>
+    <div class="tile bad"><div class="n">${sc.quarantined || 0}</div><div class="l">Blocked</div></div>
+    <div class="tile good"><div class="n">${tc.allowed || 0}</div><div class="l">Messages let through</div></div>
+    <div class="tile bad"><div class="n">${tc.denied || 0}</div><div class="l">Messages stopped</div></div>
+  `;
+
+  document.querySelector('#devices-table tbody').innerHTML = devices.map(d => {
+    const [label, cls] = STATUS[d.status] || [d.status, ''];
+    const rules = [];
+    if (d.profile_version) rules.push(`version ${d.profile_version}`);
+    if (d.provisional) rules.push('<span class="badge prov" title="Borrowed from a similar device; will be re-learned automatically">Temporary rules</span>');
+    if (d.needs_review) rules.push(`<span class="badge warn" title="${d.excluded_count} thing(s) it tried while learning were not allowed, so they were left out of its rules">Check: ${d.excluded_count} left out</span>`);
+    return `
+    <tr>
+      <td><b>${esc(d.device_id)}</b></td>
+      <td>${esc(deviceType(d.device_type))}</td>
+      <td><span class="badge ${cls}">${esc(label)}</span></td>
+      <td>${d.learned_topic_count || (d.status === 'learning' ? '<span class="muted">learning…</span>' : 0)}${
+        d.acl_rule_count && d.acl_rule_count !== d.learned_topic_count ? ` <span class="muted">(${d.acl_rule_count} rules)</span>` : ''}</td>
+      <td>${rules.join(' ') || '<span class="muted">—</span>'}</td>
+      <td>${d.cluster_id ? `<span class="badge group">${groupName(d.cluster_id)}</span>` : ''}</td>
+      <td>${fmtTs(d.last_seen)}</td>
+    </tr>`;
+  }).join('');
+
+  bar(document.getElementById('traffic-bars'),
+      [['Let through', tc.allowed || 0, COLOR.ok], ['Stopped', tc.denied || 0, COLOR.bad]]);
+
+  const evRows = Object.entries(summary.event_type_counts || {}).sort((a, b) => b[1] - a[1])
+    .map(([t, n]) => { const [name, sev] = EVENTS[t] || [t, 'info']; return [name, n, COLOR[sev], t]; });
+  bar(document.getElementById('event-bars'), evRows);
+
+  const cl = clusters.clusters || [];
+  if (cl.length) {
+    document.getElementById('clusters').innerHTML = cl.map(c => {
+      const sim = c.members.length < 2 ? 'only one device of this kind'
+        : c.diameter < 0.1 ? 'very similar' : c.diameter < 0.25 ? 'similar' : 'loosely similar';
+      const pattern = Object.entries(c.template.topics).map(([t, v]) => {
+        const verb = v.directions.includes('pub') && v.directions.includes('sub') ? 'sends & listens on'
+          : v.directions.includes('sub') ? 'listens on' : 'sends';
+        return `<li>${verb} <b>${esc(t)}</b>${v.avg_interval_seconds ? ` <span class="muted">about every ${Math.round(v.avg_interval_seconds)}s</span>` : ''}</li>`;
+      }).join('');
+      const types = Object.entries(c.device_types).map(([t, n]) => `${deviceType(t)} ×${n}`).join(', ');
+      return `
+      <div class="group-card">
+        <div class="head"><span class="badge group" title="${esc(c.cluster_id)}">${groupName(c.cluster_id)}</span>${esc(c.members.join(', '))}
+          ${c.type_consistent ? '' : '<span class="badge warn">mixed device types</span>'}</div>
+        <div class="muted">${esc(types)} · ${sim}</div>
+        <div style="margin-top:6px">Normal pattern:</div>
+        <ul>${pattern || '<li class="muted">(empty)</li>'}</ul>
+      </div>`;
+    }).join('');
+  }
+
+  document.querySelector('#events-table tbody').innerHTML = events.map(e => {
+    const [name, sev] = EVENTS[e.event_type] || [e.event_type, 'info'];
+    return `
+    <tr>
+      <td>${fmtTs(e.ts)}</td>
+      <td>${esc(e.device_id || 'system')}</td>
+      <td><span class="badge ${sev}">${esc(name)}</span><span class="tech">${esc(e.event_type)}</span></td>
+      <td class="wrap">${esc(explain(e))}</td>
+    </tr>`;
+  }).join('');
+
+  document.querySelector('#traffic-table tbody').innerHTML = traffic.map(t => `
+    <tr>
+      <td>${fmtTs(t.ts)}</td>
+      <td>${esc(t.device_id || '')}</td>
+      <td>${t.direction === 'sub' ? 'Started listening' : 'Sent'}</td>
+      <td title="${esc(t.topic)}">${t.topic && t.topic.startsWith(`devices/${t.device_id}/`) ? esc(channel(t.topic)) : `<b>${esc(t.topic)}</b> <span class="muted">(not its own channel)</span>`}</td>
+      <td>${t.payload_bytes != null ? t.payload_bytes + ' B' : ''}</td>
+      <td><span class="badge ${t.allowed ? 'ok' : 'bad'}">${t.allowed ? 'Let through' : 'Stopped'}</span></td>
+    </tr>`).join('');
+}
+
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

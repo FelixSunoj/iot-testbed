@@ -1,0 +1,546 @@
+1791864811: mosquitto version 2.0.18 starting
+1791864811: Config loaded from /mosquitto/config/mosquitto.conf.
+1791864811: Warning: File /mosquitto/config/passwd has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/passwd`.
+1791864811: Warning: File /mosquitto/config/passwd owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/passwd`.
+1791864811: Warning: File /mosquitto/config/passwd group is not mosquitto. Future versions will refuse to load this file.
+1791864811: Warning: File /mosquitto/config/acl.conf has world readable permissions. Future versions will refuse to load this file.
+To fix this, use `chmod 0700 /mosquitto/config/acl.conf`.
+1791864811: Warning: File /mosquitto/config/acl.conf owner is not mosquitto. Future versions will refuse to load this file.To fix this, use `chown mosquitto /mosquitto/config/acl.conf`.
+1791864811: Warning: File /mosquitto/config/acl.conf group is not mosquitto. Future versions will refuse to load this file.
+1791864811: Opening ipv4 listen socket on port 1883.
+1791864811: mosquitto version 2.0.18 running
+1791864811: New connection from 172.18.0.3:36125 on port 1883.
+1791864811: New client connected from 172.18.0.3:36125 as sensor1 (p2, c1, k30, u'sensor1').
+1791864811: No will message specified.
+1791864811: Sending CONNACK to sensor1 (0, 0)
+1791864811: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864811: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791864811: Received SUBSCRIBE from sensor1
+1791864811: 	devices/sensor1/cmd (QoS 0)
+1791864811: Sending SUBACK to sensor1
+1791864811: New connection from 172.18.0.4:50139 on port 1883.
+1791864811: New client connected from 172.18.0.4:50139 as plug1 (p2, c1, k30, u'plug1').
+1791864811: No will message specified.
+1791864811: Sending CONNACK to plug1 (0, 0)
+1791864811: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864811: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864811: Received SUBSCRIBE from plug1
+1791864811: 	devices/plug1/cmd (QoS 0)
+1791864811: Sending SUBACK to plug1
+1791864811: New connection from 172.18.0.5:47417 on port 1883.
+1791864811: New client connected from 172.18.0.5:47417 as sensor2 (p2, c1, k30, u'sensor2').
+1791864811: No will message specified.
+1791864811: Sending CONNACK to sensor2 (0, 0)
+1791864811: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864811: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791864811: Received SUBSCRIBE from sensor2
+1791864811: 	devices/sensor2/cmd (QoS 0)
+1791864811: Sending SUBACK to sensor2
+1791864811: New connection from 172.18.0.6:35637 on port 1883.
+1791864811: New client connected from 172.18.0.6:35637 as camera1 (p2, c1, k30, u'camera1').
+1791864811: No will message specified.
+1791864811: Sending CONNACK to camera1 (0, 0)
+1791864811: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864811: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864811: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864811: Received SUBSCRIBE from camera1
+1791864811: 	devices/camera1/cmd (QoS 0)
+1791864811: Sending SUBACK to camera1
+1791864819: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864821: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864822: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864826: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864827: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791864831: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864832: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864833: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864836: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864841: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864841: Received PINGREQ from plug1
+1791864841: Sending PINGRESP to plug1
+1791864841: Received PINGREQ from sensor1
+1791864841: Sending PINGRESP to sensor1
+1791864841: Received PINGREQ from sensor2
+1791864841: Sending PINGRESP to sensor2
+1791864841: Received PINGREQ from camera1
+1791864841: Sending PINGRESP to camera1
+1791864842: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864842: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864843: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864843: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864844: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864852: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864852: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864853: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864854: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864856: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864860: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791864863: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864864: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864868: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864871: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (73 bytes))
+1791864871: Received PINGREQ from plug1
+1791864871: Sending PINGRESP to plug1
+1791864871: Received PINGREQ from sensor1
+1791864871: Sending PINGRESP to sensor1
+1791864871: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791864871: Received PINGREQ from sensor2
+1791864871: Sending PINGRESP to sensor2
+1791864871: Received PINGREQ from camera1
+1791864871: Sending PINGRESP to camera1
+1791864872: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791864872: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864872: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864873: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864874: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864875: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864877: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864885: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864885: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864886: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864886: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864893: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864894: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864895: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864897: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864901: Received PINGREQ from sensor1
+1791864901: Sending PINGRESP to sensor1
+1791864901: Received PINGREQ from plug1
+1791864901: Sending PINGRESP to plug1
+1791864901: Received PINGREQ from sensor2
+1791864901: Sending PINGRESP to sensor2
+1791864901: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864901: Received PINGREQ from camera1
+1791864901: Sending PINGRESP to camera1
+1791864902: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864902: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864902: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864906: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864908: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864909: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791864914: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864917: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864917: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864917: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864918: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864925: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864928: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864929: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864931: Received PINGREQ from sensor1
+1791864931: Sending PINGRESP to sensor1
+1791864931: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791864931: Received PINGREQ from sensor2
+1791864931: Sending PINGRESP to sensor2
+1791864931: Received PINGREQ from plug1
+1791864931: Sending PINGRESP to plug1
+1791864932: Received PINGREQ from camera1
+1791864932: Sending PINGRESP to camera1
+1791864933: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791864933: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864933: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864934: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864935: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864935: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864939: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864940: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864943: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864948: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864949: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864950: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864952: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864955: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864959: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864961: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864961: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864961: Received PINGREQ from sensor1
+1791864961: Sending PINGRESP to sensor1
+1791864961: Received PINGREQ from plug1
+1791864961: Sending PINGRESP to plug1
+1791864961: Received PINGREQ from sensor2
+1791864961: Sending PINGRESP to sensor2
+1791864962: Received PINGREQ from camera1
+1791864962: Sending PINGRESP to camera1
+1791864963: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864964: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864964: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791864969: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864970: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864971: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864975: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864978: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864979: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791864980: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864982: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864986: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864991: Received PINGREQ from sensor1
+1791864991: Sending PINGRESP to sensor1
+1791864991: Received PINGREQ from plug1
+1791864991: Sending PINGRESP to plug1
+1791864991: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791864991: Received PINGREQ from sensor2
+1791864991: Sending PINGRESP to sensor2
+1791864992: Received PINGREQ from camera1
+1791864992: Sending PINGRESP to camera1
+1791864992: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791864992: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791864993: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791864994: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791864994: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791864994: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791864995: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791864995: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865001: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865002: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865002: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865010: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865010: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865013: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865013: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865016: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865018: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865021: Received PINGREQ from sensor1
+1791865021: Sending PINGRESP to sensor1
+1791865021: Received PINGREQ from plug1
+1791865021: Sending PINGRESP to plug1
+1791865022: Received PINGREQ from sensor2
+1791865022: Sending PINGRESP to sensor2
+1791865022: Received PINGREQ from camera1
+1791865022: Sending PINGRESP to camera1
+1791865024: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865024: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865024: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865024: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865025: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865027: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865033: New connection from 172.18.0.8:45873 on port 1883.
+1791865033: New client connected from 172.18.0.8:45873 as plug2 (p2, c1, k30, u'plug2').
+1791865033: No will message specified.
+1791865033: Sending CONNACK to plug2 (0, 0)
+1791865033: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865033: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865033: Received SUBSCRIBE from plug2
+1791865033: 	devices/plug2/cmd (QoS 0)
+1791865033: Sending SUBACK to plug2
+1791865034: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865035: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865035: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865036: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865040: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865043: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865044: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865045: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865048: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865052: Received PINGREQ from sensor1
+1791865052: Sending PINGRESP to sensor1
+1791865052: Received PINGREQ from plug1
+1791865052: Sending PINGRESP to plug1
+1791865052: Received PINGREQ from sensor2
+1791865052: Sending PINGRESP to sensor2
+1791865052: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865052: Received PINGREQ from camera1
+1791865052: Sending PINGRESP to camera1
+1791865053: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865053: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865055: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865055: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865055: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865056: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865057: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865057: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865060: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865063: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865063: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865063: Received PINGREQ from plug2
+1791865063: Sending PINGRESP to plug2
+1791865065: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865066: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865069: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865073: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865076: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865077: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865077: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865078: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865079: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865082: Received PINGREQ from sensor1
+1791865082: Sending PINGRESP to sensor1
+1791865082: Received PINGREQ from plug1
+1791865082: Sending PINGRESP to plug1
+1791865082: Received PINGREQ from sensor2
+1791865082: Sending PINGRESP to sensor2
+1791865082: Received PINGREQ from camera1
+1791865082: Sending PINGRESP to camera1
+1791865086: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865086: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865086: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865087: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865088: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865088: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865093: Received PINGREQ from plug2
+1791865093: Sending PINGRESP to plug2
+1791865094: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865094: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865094: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865097: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865097: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865099: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865103: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865103: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865108: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865109: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865110: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865111: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865112: Received PINGREQ from sensor1
+1791865112: Sending PINGRESP to sensor1
+1791865112: Received PINGREQ from plug1
+1791865112: Sending PINGRESP to plug1
+1791865112: Received PINGREQ from sensor2
+1791865112: Sending PINGRESP to sensor2
+1791865112: Received PINGREQ from camera1
+1791865112: Sending PINGRESP to camera1
+1791865114: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865114: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865117: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865117: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865118: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865119: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865119: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865119: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865119: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865123: Received PINGREQ from plug2
+1791865123: Sending PINGRESP to plug2
+1791865125: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865126: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865128: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865130: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865130: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865135: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865136: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865139: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865140: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865141: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865141: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865142: Received PINGREQ from sensor1
+1791865142: Sending PINGRESP to sensor1
+1791865142: Received PINGREQ from plug1
+1791865142: Sending PINGRESP to plug1
+1791865142: Received PINGREQ from sensor2
+1791865142: Sending PINGRESP to sensor2
+1791865142: Received PINGREQ from camera1
+1791865142: Sending PINGRESP to camera1
+1791865144: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865147: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865148: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865151: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865151: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865151: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865152: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865153: Received PINGREQ from plug2
+1791865153: Sending PINGRESP to plug2
+1791865156: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865157: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865160: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865160: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865162: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865162: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865167: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865168: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865172: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865172: Received PINGREQ from sensor1
+1791865172: Sending PINGRESP to sensor1
+1791865172: Received PINGREQ from plug1
+1791865172: Sending PINGRESP to plug1
+1791865172: Received PINGREQ from sensor2
+1791865172: Sending PINGRESP to sensor2
+1791865172: Received PINGREQ from camera1
+1791865172: Sending PINGRESP to camera1
+1791865172: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865173: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865174: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865175: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865177: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865177: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865179: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865180: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865182: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865183: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865183: Received PINGREQ from plug2
+1791865183: Sending PINGRESP to plug2
+1791865184: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865185: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865187: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865188: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865193: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865194: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865195: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865197: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865201: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865201: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865202: Received PINGREQ from sensor1
+1791865202: Sending PINGRESP to sensor1
+1791865202: Received PINGREQ from plug1
+1791865202: Sending PINGRESP to plug1
+1791865202: Received PINGREQ from sensor2
+1791865202: Sending PINGRESP to sensor2
+1791865202: Received PINGREQ from camera1
+1791865202: Sending PINGRESP to camera1
+1791865203: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865205: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865206: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865207: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865209: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865210: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865213: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865213: Received PINGREQ from plug2
+1791865213: Sending PINGRESP to plug2
+1791865215: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865217: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865217: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865218: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865218: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865221: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865225: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865226: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865228: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865229: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865232: Received PINGREQ from sensor1
+1791865232: Sending PINGRESP to sensor1
+1791865232: Received PINGREQ from plug1
+1791865232: Sending PINGRESP to plug1
+1791865232: Received PINGREQ from sensor2
+1791865232: Sending PINGRESP to sensor2
+1791865232: Received PINGREQ from camera1
+1791865232: Sending PINGRESP to camera1
+1791865233: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865234: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865235: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865235: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865236: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865237: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865239: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865240: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865241: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865242: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865243: Received PINGREQ from plug2
+1791865243: Sending PINGRESP to plug2
+1791865245: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865246: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865249: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865249: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865250: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865251: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865257: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865259: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865260: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865261: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (75 bytes))
+1791865262: Received PINGREQ from plug1
+1791865262: Sending PINGRESP to plug1
+1791865262: Received PINGREQ from sensor1
+1791865262: Sending PINGRESP to sensor1
+1791865262: Received PINGREQ from sensor2
+1791865262: Sending PINGRESP to sensor2
+1791865262: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865262: Received PINGREQ from camera1
+1791865262: Sending PINGRESP to camera1
+1791865265: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865267: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865267: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865268: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865270: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865270: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865273: Received PINGREQ from plug2
+1791865273: Sending PINGRESP to plug2
+1791865276: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865277: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865277: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865280: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865280: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865281: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865282: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865286: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865288: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865290: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865292: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865292: Received PINGREQ from plug1
+1791865292: Sending PINGRESP to plug1
+1791865292: Received PINGREQ from sensor1
+1791865292: Sending PINGRESP to sensor1
+1791865292: Received PINGREQ from sensor2
+1791865292: Sending PINGRESP to sensor2
+1791865292: Received PINGREQ from camera1
+1791865292: Sending PINGRESP to camera1
+1791865295: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865296: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865296: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865297: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865297: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865298: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865300: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865301: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865303: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865304: Received PINGREQ from plug2
+1791865304: Sending PINGRESP to plug2
+1791865304: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865307: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865308: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865310: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865311: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865313: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865314: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (75 bytes))
+1791865318: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865321: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865322: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865322: Received PINGREQ from plug1
+1791865322: Sending PINGRESP to plug1
+1791865322: Received PINGREQ from sensor2
+1791865322: Sending PINGRESP to sensor2
+1791865322: Received PINGREQ from sensor1
+1791865322: Sending PINGRESP to sensor1
+1791865322: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865322: Received PINGREQ from camera1
+1791865322: Sending PINGRESP to camera1
+1791865323: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865327: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865328: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865330: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (73 bytes))
+1791865330: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865331: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865332: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865334: Received PINGREQ from plug2
+1791865334: Sending PINGRESP to plug2
+1791865338: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865338: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865339: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865341: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/heartbeat', ... (66 bytes))
+1791865342: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865344: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865346: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (74 bytes))
+1791865347: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (61 bytes))
+1791865348: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865352: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865352: Received PINGREQ from sensor2
+1791865352: Sending PINGRESP to sensor2
+1791865352: Received PINGREQ from sensor1
+1791865352: Sending PINGRESP to sensor1
+1791865352: Received PINGREQ from plug1
+1791865352: Sending PINGRESP to plug1
+1791865352: Received PINGREQ from camera1
+1791865352: Sending PINGRESP to camera1
+1791865354: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/status', ... (74 bytes))
+1791865355: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865357: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/heartbeat', ... (66 bytes))
+1791865357: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/heartbeat', ... (66 bytes))
+1791865357: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/heartbeat', ... (66 bytes))
+1791865359: Received PUBLISH from sensor1 (d0, q0, r0, m0, 'devices/sensor1/reading', ... (80 bytes))
+1791865361: Received PUBLISH from plug2 (d0, q0, r0, m0, 'devices/plug2/status', ... (73 bytes))
+1791865362: Received PUBLISH from plug1 (d0, q0, r0, m0, 'devices/plug1/heartbeat', ... (66 bytes))
+1791865363: Received PUBLISH from sensor2 (d0, q0, r0, m0, 'devices/sensor2/reading', ... (80 bytes))
+1791865364: Received PINGREQ from plug2
+1791865364: Sending PINGRESP to plug2
+1791865364: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/motion', ... (60 bytes))
+1791865364: Received PUBLISH from camera1 (d0, q0, r0, m0, 'devices/camera1/snapshot_meta', ... (84 bytes))
+1791865366: Client sensor1 closed its connection.
+1791865366: Client sensor2 closed its connection.
+1791865366: Client plug2 closed its connection.
+1791865366: Client camera1 closed its connection.
+1791865366: Client plug1 closed its connection.

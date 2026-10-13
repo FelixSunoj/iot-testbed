@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-10-13T04:22:32.309051+00:00",
+  "method": "complete-linkage agglomerative clustering on behavioural distance",
+  "radius": 0.35,
+  "structure_weight": 0.7,
+  "clusters": [
+    {
+      "cluster_id": "C1",
+      "members": [
+        "camera1"
+      ],
+      "device_types": {
+        "smart_camera": 1
+      },
+      "type_consistent": true,
+      "diameter": 0.0,
+      "template": {
+        "min_share": 0.5,
+        "topics": {
+          "cmd": {
+            "directions": [
+              "sub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": null,
+            "payload_bytes_avg": null,
+            "payload_bytes_min": null,
+            "payload_bytes_max": null
+          },
+          "heartbeat": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 30.37,
+            "payload_bytes_avg": 66,
+            "payload_bytes_min": 66,
+            "payload_bytes_max": 66
+          },
+          "motion": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 8.29,
+            "payload_bytes_avg": 60.9,
+            "payload_bytes_min": 60,
+            "payload_bytes_max": 61
+          },
+          "snapshot_meta": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 20.37,
+            "payload_bytes_avg": 84,
+            "payload_bytes_min": 84,
+            "payload_bytes_max": 84
+          }
+        }
+      }
+    },
+    {
+      "cluster_id": "C2",
+      "members": [
+        "plug1",
+        "plug2"
+      ],
+      "device_types": {
+        "smart_plug": 2
+      },
+      "type_consistent": true,
+      "diameter": 0.0027,
+      "template": {
+        "min_share": 0.5,
+        "topics": {
+          "cmd": {
+            "directions": [
+              "sub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": null,
+            "payload_bytes_avg": null,
+            "payload_bytes_min": null,
+            "payload_bytes_max": null
+          },
+          "heartbeat": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 30.48,
+            "payload_bytes_avg": 66.0,
+            "payload_bytes_min": 66,
+            "payload_bytes_max": 66
+          },
+          "status": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 15.48,
+            "payload_bytes_avg": 74.35,
+            "payload_bytes_min": 73,
+            "payload_bytes_max": 75
+          }
+        }
+      }
+    },
+    {
+      "cluster_id": "C3",
+      "members": [
+        "sensor1",
+        "sensor2"
+      ],
+      "device_types": {
+        "temp_humidity_sensor": 2
+      },
+      "type_consistent": true,
+      "diameter": 0.0022,
+      "template": {
+        "min_share": 0.5,
+        "topics": {
+          "cmd": {
+            "directions": [
+              "sub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": null,
+            "payload_bytes_avg": null,
+            "payload_bytes_min": null,
+            "payload_bytes_max": null
+          },
+          "heartbeat": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 60.48,
+            "payload_bytes_avg": 66.0,
+            "payload_bytes_min": 66,
+            "payload_bytes_max": 66
+          },
+          "reading": {
+            "directions": [
+              "pub"
+            ],
+            "member_share": 1.0,
+            "avg_interval_seconds": 10.63,
+            "payload_bytes_avg": 80.0,
+            "payload_bytes_min": 80,
+            "payload_bytes_max": 80
+          }
+        }
+      }
+    }
+  ],
+  "assignments": {
+    "camera1": "C1",
+    "plug1": "C2",
+    "plug2": "C2",
+    "sensor1": "C3",
+    "sensor2": "C3"
+  },
+  "pairwise_distances": {
+    "camera1|plug1": 0.42,
+    "camera1|plug2": 0.421,
+    "camera1|sensor1": 0.4953,
+    "camera1|sensor2": 0.494,
+    "plug1|plug2": 0.0027,
+    "plug1|sensor1": 0.4253,
+    "plug1|sensor2": 0.424,
+    "plug2|sensor1": 0.4248,
+    "plug2|sensor2": 0.4235,
+    "sensor1|sensor2": 0.0022
+  },
+  "type_splits": {}
+}

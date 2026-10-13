@@ -1,0 +1,99 @@
+{
+  "device_id": "camera1",
+  "device_type": "smart_camera",
+  "profile_version": 1,
+  "source": "observed",
+  "provisional": false,
+  "learning_reason": "initial learning",
+  "observation_window_start": "2026-10-13T04:13:32.068043+00:00",
+  "observation_window_end": "2026-10-13T04:16:32.222596+00:00",
+  "granularity": "exact",
+  "min_publish_observations": 2,
+  "topics": {
+    "devices/camera1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "message_count": 1,
+      "avg_interval_seconds": null,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": null,
+      "payload_bytes_max": null,
+      "payload_bytes_avg": null,
+      "payload_bytes_stdev": null
+    },
+    "devices/camera1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 6,
+      "avg_interval_seconds": 30.37,
+      "interval_stdev_seconds": 0.5,
+      "payload_bytes_min": 66,
+      "payload_bytes_max": 66,
+      "payload_bytes_avg": 66,
+      "payload_bytes_stdev": 0.0
+    },
+    "devices/camera1/motion": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 22,
+      "avg_interval_seconds": 8.29,
+      "interval_stdev_seconds": 0.48,
+      "payload_bytes_min": 60,
+      "payload_bytes_max": 61,
+      "payload_bytes_avg": 60.9,
+      "payload_bytes_stdev": 0.3
+    },
+    "devices/camera1/snapshot_meta": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 9,
+      "avg_interval_seconds": 20.37,
+      "interval_stdev_seconds": 0.55,
+      "payload_bytes_min": 84,
+      "payload_bytes_max": 84,
+      "payload_bytes_avg": 84,
+      "payload_bytes_stdev": 0.0
+    }
+  },
+  "acl_topics": {
+    "devices/camera1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "covers": [
+        "devices/camera1/cmd"
+      ]
+    },
+    "devices/camera1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/camera1/heartbeat"
+      ]
+    },
+    "devices/camera1/motion": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/camera1/motion"
+      ]
+    },
+    "devices/camera1/snapshot_meta": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/camera1/snapshot_meta"
+      ]
+    }
+  },
+  "excluded_topics": [],
+  "needs_review": false,
+  "generated_at": "2026-10-13T04:16:32.223084+00:00"
+}

@@ -1,0 +1,80 @@
+{
+  "device_id": "plug2",
+  "device_type": "smart_plug",
+  "profile_version": 2,
+  "source": "observed",
+  "provisional": false,
+  "learning_reason": "provisional policy - re-learning from the device's own traffic",
+  "observation_window_start": "2026-10-13T04:19:32.251801+00:00",
+  "observation_window_end": "2026-10-13T04:22:32.272203+00:00",
+  "granularity": "exact",
+  "min_publish_observations": 2,
+  "topics": {
+    "devices/plug2/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "message_count": 0,
+      "avg_interval_seconds": null,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": null,
+      "payload_bytes_max": null,
+      "payload_bytes_avg": null,
+      "payload_bytes_stdev": null,
+      "carried_forward_sub": true
+    },
+    "devices/plug2/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 6,
+      "avg_interval_seconds": 30.58,
+      "interval_stdev_seconds": 0.51,
+      "payload_bytes_min": 66,
+      "payload_bytes_max": 66,
+      "payload_bytes_avg": 66,
+      "payload_bytes_stdev": 0.0
+    },
+    "devices/plug2/status": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 12,
+      "avg_interval_seconds": 15.71,
+      "interval_stdev_seconds": 0.46,
+      "payload_bytes_min": 73,
+      "payload_bytes_max": 75,
+      "payload_bytes_avg": 74.3,
+      "payload_bytes_stdev": 0.6
+    }
+  },
+  "acl_topics": {
+    "devices/plug2/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "covers": [
+        "devices/plug2/cmd"
+      ]
+    },
+    "devices/plug2/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug2/heartbeat"
+      ]
+    },
+    "devices/plug2/status": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug2/status"
+      ]
+    }
+  },
+  "excluded_topics": [],
+  "needs_review": false,
+  "generated_at": "2026-10-13T04:22:32.277642+00:00"
+}

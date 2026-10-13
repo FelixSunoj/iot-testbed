@@ -1,0 +1,158 @@
+name: iot-behaviour-testbed
+
+services:
+  mosquitto:
+    build: ./mosquitto
+    networks: [device_net]
+    ports:
+      - "1883:1883"   # exposed for local debugging with mosquitto_pub/sub from the host; remove for a stricter setup
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/log:/mosquitto/log
+    restart: unless-stopped
+
+  plug1:
+    build: ./devices
+    networks: [device_net]
+    environment:
+      DEVICE_ID: plug1
+      DEVICE_TYPE: smart_plug
+      BROKER_HOST: mosquitto
+      MQTT_PASSWORD: plug1-demo-pass
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  camera1:
+    build: ./devices
+    networks: [device_net]
+    environment:
+      DEVICE_ID: camera1
+      DEVICE_TYPE: smart_camera
+      BROKER_HOST: mosquitto
+      MQTT_PASSWORD: camera1-demo-pass
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  sensor1:
+    build: ./devices
+    networks: [device_net]
+    environment:
+      DEVICE_ID: sensor1
+      DEVICE_TYPE: temp_humidity_sensor
+      BROKER_HOST: mosquitto
+      MQTT_PASSWORD: sensor1-demo-pass
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  # Second plug + second sensor (added after the mid-semester review) so the
+  # behavioural clustering has same-type devices to group. Same image and
+  # behaviour model as plug1/sensor1, separate identities and credentials.
+  plug2:
+    build: ./devices
+    networks: [device_net]
+    environment:
+      DEVICE_ID: plug2
+      DEVICE_TYPE: smart_plug
+      BROKER_HOST: mosquitto
+      MQTT_PASSWORD: plug2-demo-pass
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  sensor2:
+    build: ./devices
+    networks: [device_net]
+    environment:
+      DEVICE_ID: sensor2
+      DEVICE_TYPE: temp_humidity_sensor
+      BROKER_HOST: mosquitto
+      MQTT_PASSWORD: sensor2-demo-pass
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  profiling-engine:
+    build: ./profiling-engine
+    networks: [mgmt_net]   # no device_net membership needed — it only ever reads the broker log/config via the shared volume, never talks to devices over the network
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/log:/mosquitto/log
+      - ./shared:/shared
+    environment:
+      MOSQUITTO_LOG_PATH: /mosquitto/log/mosquitto.log
+      PROFILES_DIR: /shared/profiles
+      DB_PATH: /shared/data/testbed.db
+      ACL_OUTPUT_PATH: /mosquitto/config/acl.conf
+      NFT_NOTES_PATH: /shared/profiles/network_layer_rules.nft.txt
+      PROFILE_WINDOW_SECONDS: "180"
+      KNOWN_DEVICES: "plug1:smart_plug,plug2:smart_plug,camera1:smart_camera,sensor1:temp_humidity_sensor,sensor2:temp_humidity_sensor"
+      # --- added after the mid-semester review (see README "Supervisor feedback -> changes") ---
+      ANALYSIS_DIR: /shared/analysis                 # clusters.json is written here
+      CONTROL_DIR: /shared/control                   # scripts/relearn drops request files here
+      LEARNING_STATE_PATH: /shared/control/learning_state.json
+      TOPIC_GRANULARITY: "exact"                     # exact | auto | namespace
+      AUTO_GENERALISE_MIN_SIBLINGS: "3"              # 'auto' only: siblings needed before merging into a + wildcard
+      MIN_PUBLISH_OBSERVATIONS: "2"                  # a published topic must be seen this often to be learned
+      RELEARN_INTERVAL_SECONDS: "0"                  # periodic re-learn per device; 0 = off (manual / provisional only)
+      PROVISIONAL_RELEARN_DELAY_SECONDS: "180"       # when a template-based (provisional) device is re-learned
+      MAX_PROVISIONAL_RELEARNS: "3"
+      CLUSTER_RADIUS: "0.35"                         # max behavioural distance inside one cluster (0..1)
+      CLUSTER_STRUCTURE_WEIGHT: "0.7"                # topic structure vs timing/size in the distance
+      TEMPLATE_MIN_SHARE: "0.5"                      # share of cluster members a topic needs to enter the template
+      DEVIATION_SIGMA: "3"                           # payload band = mean +/- k*stdev (widened to observed min/max)
+      PAYLOAD_MARGIN_BYTES: "16"
+      RATE_WINDOW_SECONDS: "60"
+      RATE_TOLERANCE: "3"                            # advisory if a topic's rate exceeds ~3x the learned rate
+      ADVISORY_COOLDOWN_SECONDS: "60"
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  enforcement-gateway:
+    build: ./enforcement-gateway
+    networks: [mgmt_net, device_net]   # device_net membership is only so the attack scripts (run via `docker compose exec`) can reach the broker to demonstrate an attack — enforcer.py's own detection logic only reads the shared log/DB volume
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/log:/mosquitto/log
+      - ./shared:/shared
+    environment:
+      MOSQUITTO_LOG_PATH: /mosquitto/log/mosquitto.log
+      PROFILES_DIR: /shared/profiles
+      DB_PATH: /shared/data/testbed.db
+      ACL_OUTPUT_PATH: /mosquitto/config/acl.conf
+      NFT_NOTES_PATH: /shared/profiles/network_layer_rules.nft.txt
+      RECON_WINDOW_SECONDS: "15"
+      RECON_THRESHOLD: "3"
+      VIOLATION_WINDOW_SECONDS: "30"
+      VIOLATION_THRESHOLD: "3"
+      LEARNING_STATE_PATH: /shared/control/learning_state.json   # read by the shared policy.py so a quarantine never cancels another device's re-learn
+    depends_on: [mosquitto]
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    networks: [mgmt_net]
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./shared:/shared
+    environment:
+      DB_PATH: /shared/data/testbed.db
+      PROFILES_DIR: /shared/profiles
+      ANALYSIS_DIR: /shared/analysis
+    depends_on: [profiling-engine]
+    restart: unless-stopped
+
+networks:
+  # AT2 2.1 "segmented topology": devices only ever reach the broker; the
+  # profiling engine and dashboard never touch the device network at all
+  # (they only read files on a shared volume); the enforcement gateway is
+  # the one service that straddles both, matching its role as the gateway.
+  device_net:
+    driver: bridge
+  mgmt_net:
+    driver: bridge
+  # Reserved third segment for the "quarantine network" AT2 asks for.
+  # Not yet wired up to actively migrate a container into it on
+  # quarantine — see README "Current status & limitations". Declared here
+  # so the topology already matches the target design.
+  quarantine_net:
+    driver: bridge
+    internal: true

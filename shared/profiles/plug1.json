@@ -1,0 +1,79 @@
+{
+  "device_id": "plug1",
+  "device_type": "smart_plug",
+  "profile_version": 1,
+  "source": "observed",
+  "provisional": false,
+  "learning_reason": "initial learning",
+  "observation_window_start": "2026-10-13T04:13:32.068043+00:00",
+  "observation_window_end": "2026-10-13T04:16:32.222596+00:00",
+  "granularity": "exact",
+  "min_publish_observations": 2,
+  "topics": {
+    "devices/plug1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "message_count": 1,
+      "avg_interval_seconds": null,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": null,
+      "payload_bytes_max": null,
+      "payload_bytes_avg": null,
+      "payload_bytes_stdev": null
+    },
+    "devices/plug1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 6,
+      "avg_interval_seconds": 30.38,
+      "interval_stdev_seconds": 0.49,
+      "payload_bytes_min": 66,
+      "payload_bytes_max": 66,
+      "payload_bytes_avg": 66,
+      "payload_bytes_stdev": 0.0
+    },
+    "devices/plug1/status": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 12,
+      "avg_interval_seconds": 15.26,
+      "interval_stdev_seconds": 0.48,
+      "payload_bytes_min": 73,
+      "payload_bytes_max": 75,
+      "payload_bytes_avg": 74.4,
+      "payload_bytes_stdev": 0.6
+    }
+  },
+  "acl_topics": {
+    "devices/plug1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "covers": [
+        "devices/plug1/cmd"
+      ]
+    },
+    "devices/plug1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug1/heartbeat"
+      ]
+    },
+    "devices/plug1/status": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug1/status"
+      ]
+    }
+  },
+  "excluded_topics": [],
+  "needs_review": false,
+  "generated_at": "2026-10-13T04:16:32.233130+00:00"
+}

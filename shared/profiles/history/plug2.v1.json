@@ -1,0 +1,78 @@
+{
+  "device_id": "plug2",
+  "device_type": "smart_plug",
+  "profile_version": 1,
+  "source": "cluster_template",
+  "template_cluster": "C2",
+  "provisional": true,
+  "granularity": "exact",
+  "observation_window_start": null,
+  "observation_window_end": null,
+  "topics": {
+    "devices/plug2/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "message_count": 0,
+      "avg_interval_seconds": null,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": null,
+      "payload_bytes_max": null,
+      "payload_bytes_avg": null,
+      "payload_bytes_stdev": null
+    },
+    "devices/plug2/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 0,
+      "avg_interval_seconds": 30.38,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": 66,
+      "payload_bytes_max": 66,
+      "payload_bytes_avg": 66,
+      "payload_bytes_stdev": null
+    },
+    "devices/plug2/status": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 0,
+      "avg_interval_seconds": 15.26,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": 73,
+      "payload_bytes_max": 75,
+      "payload_bytes_avg": 74.4,
+      "payload_bytes_stdev": null
+    }
+  },
+  "acl_topics": {
+    "devices/plug2/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "covers": [
+        "devices/plug2/cmd"
+      ]
+    },
+    "devices/plug2/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug2/heartbeat"
+      ]
+    },
+    "devices/plug2/status": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/plug2/status"
+      ]
+    }
+  },
+  "excluded_topics": [],
+  "needs_review": true,
+  "generated_at": "2026-10-13T04:16:32.267224+00:00"
+}

@@ -1,0 +1,27 @@
+# --- LEARNING-MODE ACL (starting point) ---
+# Each simulated device is confined to its own topic namespace so the
+# profiling engine can safely observe real behaviour before a tightened,
+# device-specific policy is generated automatically from that behaviour.
+# This file is the template copied to acl.conf on a fresh deploy / reset.
+# Once the profiling engine finishes its observation window it OVERWRITES
+# acl.conf with a tightened, per-device policy (see profiling-engine/policy.py).
+#
+# Note: the profiling engine and enforcement gateway observe traffic by
+# reading the broker's own log file (see profiling-engine/log_parser.py),
+# not by connecting as an MQTT subscriber — so no separate "monitor" MQTT
+# account is needed.
+
+user plug1
+topic readwrite devices/plug1/#
+
+user camera1
+topic readwrite devices/camera1/#
+
+user sensor1
+topic readwrite devices/sensor1/#
+
+user plug2
+topic readwrite devices/plug2/#
+
+user sensor2
+topic readwrite devices/sensor2/#

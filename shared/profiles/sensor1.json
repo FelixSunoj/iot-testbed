@@ -1,0 +1,79 @@
+{
+  "device_id": "sensor1",
+  "device_type": "temp_humidity_sensor",
+  "profile_version": 1,
+  "source": "observed",
+  "provisional": false,
+  "learning_reason": "initial learning",
+  "observation_window_start": "2026-10-13T04:13:32.068043+00:00",
+  "observation_window_end": "2026-10-13T04:16:32.222596+00:00",
+  "granularity": "exact",
+  "min_publish_observations": 2,
+  "topics": {
+    "devices/sensor1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "message_count": 1,
+      "avg_interval_seconds": null,
+      "interval_stdev_seconds": null,
+      "payload_bytes_min": null,
+      "payload_bytes_max": null,
+      "payload_bytes_avg": null,
+      "payload_bytes_stdev": null
+    },
+    "devices/sensor1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 3,
+      "avg_interval_seconds": 61.02,
+      "interval_stdev_seconds": 0.01,
+      "payload_bytes_min": 66,
+      "payload_bytes_max": 66,
+      "payload_bytes_avg": 66,
+      "payload_bytes_stdev": 0.0
+    },
+    "devices/sensor1/reading": {
+      "directions": [
+        "pub"
+      ],
+      "message_count": 17,
+      "avg_interval_seconds": 10.69,
+      "interval_stdev_seconds": 0.47,
+      "payload_bytes_min": 80,
+      "payload_bytes_max": 80,
+      "payload_bytes_avg": 80,
+      "payload_bytes_stdev": 0.0
+    }
+  },
+  "acl_topics": {
+    "devices/sensor1/cmd": {
+      "directions": [
+        "sub"
+      ],
+      "covers": [
+        "devices/sensor1/cmd"
+      ]
+    },
+    "devices/sensor1/heartbeat": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/sensor1/heartbeat"
+      ]
+    },
+    "devices/sensor1/reading": {
+      "directions": [
+        "pub"
+      ],
+      "covers": [
+        "devices/sensor1/reading"
+      ]
+    }
+  },
+  "excluded_topics": [],
+  "needs_review": false,
+  "generated_at": "2026-10-13T04:16:32.242989+00:00"
+}

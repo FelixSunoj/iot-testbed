@@ -1,0 +1,11 @@
+# Host-firewall (nftables) posture — enforced on the Docker host, not inside
+# this container. Generated for documentation / manual application; the
+# project's live, tested enforcement point for this checkpoint is the MQTT
+# ACL above, which operates at topic (L7) granularity that nftables cannot.
+table inet iot_gateway {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ip saddr { camera1, plug1, plug2, sensor1, sensor2 } tcp dport 1883 accept  # profiled devices -> broker only
+    ip saddr { <none> } drop  # quarantined devices -> nothing
+  }
+}
